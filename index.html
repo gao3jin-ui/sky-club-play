@@ -15,11 +15,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon-64.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-180.png">
-<link rel="modulepreload" href="./main-WZK47MAJ.js" crossorigin="anonymous" integrity="sha256-JyYIgVaUneZUbaE0N3yusb3PUBotqkvPMdEw6vMPtBo=" onload="this.dataset.done=1">
-<link rel="modulepreload" href="./part-S7XWVXXP.js" crossorigin="anonymous" integrity="sha256-URUvI5kmExQf/Au64cc4icVKp86VYK/S8fDZXrMmxu4=" onload="this.dataset.done=1">
-<link rel="modulepreload" href="./part-JXOVS3NO.js" crossorigin="anonymous" integrity="sha256-xfBd1FMR7Zyq/4AIWDIzbl6zmjAnwPzMPOQKce9pfT4=" onload="this.dataset.done=1">
-<link rel="modulepreload" href="./part-ADANFN6K.js" crossorigin="anonymous" integrity="sha256-d3KBW36lGo0nimZKA4y6yilbFiaGoyLTuZF9Y08gSOM=" onload="this.dataset.done=1">
-<meta name="sky-build" content="3e6be8b9da403d27">
+<link rel="modulepreload" href="./main-GNEM5U5S.js" crossorigin="anonymous" integrity="sha256-f1sSmZRcmrJY5pryYzHRj3rMhrrn2fAafpdRGmzAHU4=" onload="this.dataset.done=1">
+<link rel="modulepreload" href="./part-NYDXA5VT.js" crossorigin="anonymous" integrity="sha256-miDkA/uyKPeNHqucsBUPTapDu4pI+ck3cCY3pnKgADo=" onload="this.dataset.done=1">
+<link rel="modulepreload" href="./part-LRF2QU54.js" crossorigin="anonymous" integrity="sha256-TeoF0c7Ul/FcYeoYNItORIYKRcTtPtWx0GdjU/wjRLg=" onload="this.dataset.done=1">
+<link rel="modulepreload" href="./part-UWK5UNOU.js" crossorigin="anonymous" integrity="sha256-cV+ByV0uzPQWz82OTSAG8dQM3rrgeGLbFPIubthSwgE=" onload="this.dataset.done=1">
+<meta name="sky-build" content="bfb6a60b4156445b">
 <link rel="manifest" href="./app.webmanifest">
 <title>SKY CLUB</title>
 <style>
@@ -1978,6 +1978,33 @@ body:has(#route18) #r17Warn,body:has(.a18editing) #r17Warn{
 @media(max-width:690px){
  body:has(#route18 .r18Data:not([hidden])) #r17Warn{top:calc(max(10px,env(safe-area-inset-top)) + 88px)}
 }
+.r18Head .r18ID{position:absolute;left:50%;transform:translateX(-50%);padding:0 1em;display:flex;align-items:center;gap:.7em;color:#d8ecff;white-space:nowrap;max-width:min(52vw,26em);font-size:clamp(12px,2.2vmin,17px)}
+.r18ID strong{color:#ffdb74;font-weight:800}
+.r18ID span{overflow:hidden;text-overflow:ellipsis}
+.r18Veil article small{display:block;font-size:clamp(12px,2.25vmin,15px);line-height:1.5;letter-spacing:.03em;margin:.2em auto .5em}
+@media(max-width:690px){
+ .r18Head .r18ID{max-width:100%;top:calc(100% + 6px);height:35px}
+}
+@media(max-width:362px){
+ .r18Head .r18Leg{min-width:5.4em;padding:0 .55em}
+ .r18Head .r18Cam{padding:0 .63em}
+ .r18Action{font-size:13px;gap:.65em}
+}
+#route18.a20Active .d18Controls canvas,#route18 .d18Controls canvas.a20Cue{touch-action:none;cursor:grab;pointer-events:auto;filter:drop-shadow(0 0 3px #61f7ff)}
+#route18 .d18Controls canvas.a20Cue{cursor:pointer;filter:drop-shadow(0 0 4px #ffbf31) drop-shadow(0 0 2px #ffd34f)}
+#route18.a20Active .r18Take{color:#cffafa;background:#164a5c;border:1px solid #6cd9e1;box-shadow:none}
+.r18Deck:not([hidden]) ~ .a20Grips{display:none}
+.a20Grips{position:absolute;inset:0;pointer-events:none;--grip:clamp(84px,26vmin,155px)}
+.a20Grips>div{position:absolute;bottom:27%;background:#09243694;border:1px solid #dbf8ffe0;height:var(--grip);pointer-events:auto;touch-action:none;cursor:grab}
+.a20Stick{display:grid;place-items:center;left:calc(var(--r-edge) + 2%);width:var(--grip);border-radius:50%}
+.a20Stick:before,.a20Stick:after{content:'';position:absolute;width:79%;background:#ebf8ffaa;height:1px}
+.a20Stick:after{transform:rotate(90deg)}
+.a20Stick i{background:#b9f4ff;box-shadow:0 2px 5px #132f43;border-radius:50%;width:32%;height:32%;z-index:1}
+.a20Power{right:calc(var(--r-edge) + 2%);width:52px;border-radius:12px}
+.a20Power:before{content:'';position:absolute;inset:7px 23px;background:#092336cc}
+.a20Power span{position:absolute;top:105%;background:#092436bc;padding:.18em .5em;border-radius:7px;left:50%;transform:translateX(-50%);font-size:14px}
+.a20Power i{position:absolute;left:5%;width:90%;height:15%;border-radius:5px;background:linear-gradient(#fdfefe,#9dc9da);box-shadow:0 2px 4px #162e42}
+@media(max-height:366px){.a20Grips>div{bottom:31%}}
 </style>
 <canvas id="sky" aria-label="飞行场景"></canvas>
 <div id="shell">
@@ -1989,7 +2016,7 @@ body:has(#route18) #r17Warn,body:has(.a18editing) #r17Warn{
         <circle fill="#17477b" cx="97" cy="27" r="26" stroke="white" stroke-width="3"/><circle fill="#ffcb32" cx="97" cy="27" r="21"/><path fill="#184376" d="M97 9L102 21L115 22L105 30L108 43L97 36L86 43L89 30L79 22L92 21Z"/>
       </svg>
       <div class="word" data-text="SKY CLUB">SKY CLUB</div>
-      <div class="english">SKY CLUB　/　15.2</div><div id="pilotRow17"><button id="pilotBtn" data-do="cp-book" aria-label="我的飞行员，查看等级和徽章"></button><button data-do="rest17" id="breakClock17" data-rest17="short" title="查看休息时间"></button></div>
+      <div class="english">SKY CLUB　/　16.0</div><div id="pilotRow17"><button id="pilotBtn" data-do="cp-book" aria-label="我的飞行员，查看等级和徽章"></button><button data-do="rest17" id="breakClock17" data-rest17="short" title="查看休息时间"></button></div>
     </div>
     <div id="tools">
       <button id="desk16" data-do="desk16" aria-label="桌面与离线"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v12m-5-5 5 5 5-5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg></i><span>桌面</span><b></b></button>
@@ -2088,7 +2115,7 @@ body:has(#route18) #r17Warn,body:has(.a18editing) #r17Warn{
   <div id="panel" hidden><div id="dialog" role="dialog" aria-modal="true"></div></div>
   <img hidden loading="lazy" alt="" id="appIcon16" src="./icons/apple-180.png" width="80" height="80">
 </div>
-<script type="module" src="./main-WZK47MAJ.js" crossorigin="anonymous" integrity="sha256-JyYIgVaUneZUbaE0N3yusb3PUBotqkvPMdEw6vMPtBo=" onerror="document.getElementById(&quot;boot&quot;).dataset.failed=1"></script>
+<script type="module" src="./main-GNEM5U5S.js" crossorigin="anonymous" integrity="sha256-f1sSmZRcmrJY5pryYzHRj3rMhrrn2fAafpdRGmzAHU4=" onerror="document.getElementById(&quot;boot&quot;).dataset.failed=1"></script>
 </body>
 </html>
 
