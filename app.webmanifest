@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "晴空飞行社",
+  "short_name": "晴空飞行社",
+  "description": "驾驶喜欢的飞机，练习起降、飞越北京，或邀请同学编队飞行。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "theme_color": "#102638",
+  "background_color": "#102638",
+  "categories": ["games", "education"],
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
