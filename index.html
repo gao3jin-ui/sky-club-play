@@ -15,11 +15,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon-64.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-180.png">
-<link rel="modulepreload" href="./main-GNEM5U5S.js" crossorigin="anonymous" integrity="sha256-f1sSmZRcmrJY5pryYzHRj3rMhrrn2fAafpdRGmzAHU4=" onload="this.dataset.done=1">
-<link rel="modulepreload" href="./part-NYDXA5VT.js" crossorigin="anonymous" integrity="sha256-miDkA/uyKPeNHqucsBUPTapDu4pI+ck3cCY3pnKgADo=" onload="this.dataset.done=1">
-<link rel="modulepreload" href="./part-LRF2QU54.js" crossorigin="anonymous" integrity="sha256-TeoF0c7Ul/FcYeoYNItORIYKRcTtPtWx0GdjU/wjRLg=" onload="this.dataset.done=1">
+<link rel="modulepreload" href="./main-NKUDLXMG.js" crossorigin="anonymous" integrity="sha256-YFUfCSyThXZBOkkFtjvZwm3TXgjuw5igXScp5Tj0yZc=" onload="this.dataset.done=1">
+<meta name="sky-scenes" content="./part-ZRKAPU7X.js" crossorigin="anonymous" integrity="sha256-p/OCJC/emtNafARK6RFZmernvLEqCmRIpfzAQZE6TZM=">
+<link rel="modulepreload" href="./part-UMS3LRLA.js" crossorigin="anonymous" integrity="sha256-nQqGdHBjQLuspJcda0w/MROoWd4Ji1O7iqYheDcbLFw=" onload="this.dataset.done=1">
 <link rel="modulepreload" href="./part-UWK5UNOU.js" crossorigin="anonymous" integrity="sha256-cV+ByV0uzPQWz82OTSAG8dQM3rrgeGLbFPIubthSwgE=" onload="this.dataset.done=1">
-<meta name="sky-build" content="bfb6a60b4156445b">
+<meta name="sky-build" content="ae646c87de79531e">
 <link rel="manifest" href="./app.webmanifest">
 <title>SKY CLUB</title>
 <style>
@@ -33,6 +33,12 @@ body #boot b{font:900 clamp(36px,8vmin,55px)/1.1 "Avenir Next",Arial,sans-serif;
 #strip19 .now{animation:lamp19 .75s ease-in-out infinite alternate}
 #boot #loading{color:#ecf7ff;margin:1em 0;line-height:1.45;text-align:center;font-size:14px}
 #boot #retry19{border:0;padding:.75em 1.5em;background:#ffdd76;color:#172f49;font:700 15px/1.35 system-ui,sans-serif;border-radius:12px;min-height:42px;cursor:pointer}
+#sceneLoad21{position:fixed;inset:0;z-index:78;display:grid;place-content:center;justify-items:center;background:#06213fc2;color:white;font:650 17px/1.4 "PingFang SC",system-ui,sans-serif;text-align:center}
+#sceneLoad21[hidden],#sceneLoad21 [hidden]{display:none!important}
+#sceneLoad21 div{background:#0b2a47;border:1px solid #c6e3ff55;padding:18px;border-radius:20px;box-shadow:0 8px 36px #061a36aa}
+#sceneLoad21 p{margin:4px 0 16px}
+#sceneLoad21 button{display:inline-flex;align-items:center;justify-content:center;min-width:7em;min-height:44px;cursor:pointer;padding:.6em 1.1em;border-radius:12px;background:#26537a;color:#fff;font-size:15px;font-weight:750}
+#sceneLoad21 #sceneRetry21{background:#ffda65;color:#172e4c;margin-left:10px}
 @keyframes lamp19{to{background:#ffd451}}
 </style>
 <body>
@@ -41,11 +47,14 @@ body #boot b{font:900 clamp(36px,8vmin,55px)/1.1 "Avenir Next",Arial,sans-serif;
         <use href="#wing19" transform="translate(194,0) scale(-1,1)"/>
         <circle fill="#17477b" cx="97" cy="27" r="26" stroke="white" stroke-width="3"/><circle fill="#ffcb32" cx="97" cy="27" r="21"/><path fill="#184376" d="M97 9L102 21L115 22L105 30L108 43L97 36L86 43L89 30L79 22L92 21Z"/>
       </svg><b>SKY CLUB</b>
- <div id="strip19" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+ <div id="strip19" aria-hidden="true"><i></i><i></i><i></i></div>
  <p id="loading" role="status">正在加载飞机和机场</p>
  <button id="retry19" hidden>重新加载</button>
 </div>
-<script>(()=>{const t=document.getElementById("boot"),a=document.getElementById("loading"),l=document.getElementById("retry19"),r=[...document.querySelectorAll("link[rel=modulepreload]")],g=[...t.querySelectorAll("i")],m=Date.now();function d(){if(t.hidden||t.dataset.starting){clearInterval(u);return}const i=(Date.now()-m)/1e3,e=r.filter(o=>o.dataset.done).length;g.forEach((o,s)=>{o.className=s<e?"lit":s===e?"now":""});const n=t.dataset.failed,c=(navigator.onLine?n?"有一部分没下载完，点一下重试":i>4?"第一次加载有点慢，请稍等":"正在加载飞机和机场":"网络断开了，连上后可以重试")+(!n&&navigator.onLine&&e?"　"+e+" / "+r.length:"");a.textContent!==c&&(a.textContent=c),l.hidden=!n&&navigator.onLine&&i<15}l.onclick=()=>location.reload();const u=setInterval(d,330);d()})();
+<div id="sceneLoad21" role="dialog" aria-modal="true" aria-labelledby="sceneText21" hidden>
+ <div><p id="sceneText21" role="status"></p><button id="sceneBack21" type="button">取消</button><button id="sceneRetry21" type="button" hidden>再试一次</button></div>
+</div>
+<script>(()=>{const t=document.getElementById("boot"),d=document.getElementById("loading"),i=document.getElementById("retry19"),e=[...document.querySelectorAll("link[rel=modulepreload]")],g=[...t.querySelectorAll("i")],m=Date.now();function a(){if(t.hidden||t.dataset.starting){clearInterval(f);return}const o=(Date.now()-m)/1e3,n=e.filter(r=>r.dataset.done).length;g.forEach((r,c)=>{r.className=c<n?"lit":c===n?"now":""});const l=t.dataset.failed,s=(navigator.onLine?l?"有一部分没下载完，点一下重试":e.length&&n===e.length?"飞机和机场已就绪，正在启动":o>5?"还在下载，先把手机横过来吧":"正在加载飞机和机场":"网络断开了，连上后可以重试")+(!l&&navigator.onLine&&n?"　"+n+" / "+e.length:"");d.textContent!==s&&(d.textContent=s),i.hidden=!l&&navigator.onLine&&o<12}i.onclick=()=>location.reload();for(const o of e)o.addEventListener("error",()=>{t.dataset.failed=1,a()});const f=setInterval(a,200);a()})();
 </script>
 <style>:root{--navy:#102f54;--white:#fff;--glass:rgba(12,50,88,.78);--yellow:#ffcf32;--shadow:0 4px 9px #06326440;--ui:clamp(42px,5.9vmin,62px);--edge:max(3vw,env(safe-area-inset-left),env(safe-area-inset-right));--top:max(3.9vh,env(safe-area-inset-top),14px);--bottom:max(5.6vh,env(safe-area-inset-bottom),18px);font-family:"Avenir Next","PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-weight:700;color:white;line-height:1.25;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 *{box-sizing:border-box}
@@ -2005,6 +2014,27 @@ body:has(#route18) #r17Warn,body:has(.a18editing) #r17Warn{
 .a20Power span{position:absolute;top:105%;background:#092436bc;padding:.18em .5em;border-radius:7px;left:50%;transform:translateX(-50%);font-size:14px}
 .a20Power i{position:absolute;left:5%;width:90%;height:15%;border-radius:5px;background:linear-gradient(#fdfefe,#9dc9da);box-shadow:0 2px 4px #162e42}
 @media(max-height:366px){.a20Grips>div{bottom:31%}}
+/* A static light identifies the next real control. No forced action or flash. */
+#hud[data-cue=brake] :is(#parkKey,#extBrake),
+#hud[data-cue=wheels] :is(#lg,#gearKey){
+  outline:2px solid #ffda6b;outline-offset:-2px;box-shadow:0 0 7px #f7ad3299,inset 0 0 8px #e0a01877;
+}
+#hud[data-cue=power] :is(#thrust,#gauge),#hud[data-cue=pull] :is(#yoke,#base){
+  filter:drop-shadow(0 0 2px #ffd66d) drop-shadow(0 0 5px #f6ae39);
+}
+#route18 .r18Head .r21Pilot{margin-left:auto;color:#ffdc78;background:#102c43ed;border-color:#ffce6c;font-weight:780;padding:0 .78em}
+.r21Pilot:not([hidden])+.r18Rate{margin-left:0}
+@media(max-width:780px){
+ .r18Head:has(.r21Pilot:not([hidden])) .r18Data{top:calc(100% + 6px);height:35px}
+}
+@media(max-width:424px){
+ .r18Head:has(.r21Pilot:not([hidden])){gap:4px}
+ .r18Head:has(.r21Pilot:not([hidden])) .r18Leg{min-width:5.15em;padding:0 .47em}
+ .r18Head:has(.r21Pilot:not([hidden])) .r18Cam,#route18 .r18Head .r21Pilot{padding:0 .57em}
+}
+@media(max-width:344px){
+ .r18Head:has(.r21Pilot:not([hidden])){font-size:13px}
+}
 </style>
 <canvas id="sky" aria-label="飞行场景"></canvas>
 <div id="shell">
@@ -2016,7 +2046,7 @@ body:has(#route18) #r17Warn,body:has(.a18editing) #r17Warn{
         <circle fill="#17477b" cx="97" cy="27" r="26" stroke="white" stroke-width="3"/><circle fill="#ffcb32" cx="97" cy="27" r="21"/><path fill="#184376" d="M97 9L102 21L115 22L105 30L108 43L97 36L86 43L89 30L79 22L92 21Z"/>
       </svg>
       <div class="word" data-text="SKY CLUB">SKY CLUB</div>
-      <div class="english">SKY CLUB　/　16.0</div><div id="pilotRow17"><button id="pilotBtn" data-do="cp-book" aria-label="我的飞行员，查看等级和徽章"></button><button data-do="rest17" id="breakClock17" data-rest17="short" title="查看休息时间"></button></div>
+      <div class="english">SKY CLUB　/　16.1</div><div id="pilotRow17"><button id="pilotBtn" data-do="cp-book" aria-label="我的飞行员，查看等级和徽章"></button><button data-do="rest17" id="breakClock17" data-rest17="short" title="查看休息时间"></button></div>
     </div>
     <div id="tools">
       <button id="desk16" data-do="desk16" aria-label="桌面与离线"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v12m-5-5 5 5 5-5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg></i><span>桌面</span><b></b></button>
@@ -2067,7 +2097,7 @@ body:has(#route18) #r17Warn,body:has(.a18editing) #r17Warn{
     <div id="righttop"><button id="seat" data-do="seat" title="进出驾驶舱 V">驾驶舱</button><button class="disk" data-do="recover" data-i="retry" title="返回航线" aria-label="返回航线"></button><button class="disk" data-i="camera" data-do="camera" aria-label="切换视角" title="切换视角"></button></div>
     <div id="guidance"><div id="arrow" data-i="pointer"></div><div id="distance"></div></div>
     <button data-do="reverse" id="revExt" hidden>反推</button><button data-do="parkExt" id="extBrake" hidden></button><button id="bjReturn" hidden data-do="returnCity">航点</button><button id="lessons" hidden data-do="lessons">课目</button><div id="annunciator" hidden role="alert"></div><div id="radio"></div><div id="message"></div><button data-do="landingHelp" id="landingHelp" hidden>接地辅助 开</button><button data-do="suppress" id="suppress" hidden>处置火警</button><div id="stripData" hidden></div><div id="feed"></div>
-    <div id="stick"><div id="base"><i></i><i></i><i></i><i></i><div id="knob"></div></div><small>方向</small></div>
+    <div id="stick"><div id="base"><i></i><i></i><i></i><div id="knob"></div></div><small>方向</small></div>
     <div id="power"><div id="gauge"><div id="fuel"></div><i id="lever"></i></div><small>油门</small></div>
     <button class="disk" id="roll" data-do="roll" title="横滚" aria-label="横滚" hidden data-i="roll"></button><button id="boost" data-i="bolt" aria-label="加速"></button>
     <div id="approach" hidden><span></span><div><i></i></div></div>
@@ -2115,7 +2145,7 @@ body:has(#route18) #r17Warn,body:has(.a18editing) #r17Warn{
   <div id="panel" hidden><div id="dialog" role="dialog" aria-modal="true"></div></div>
   <img hidden loading="lazy" alt="" id="appIcon16" src="./icons/apple-180.png" width="80" height="80">
 </div>
-<script type="module" src="./main-GNEM5U5S.js" crossorigin="anonymous" integrity="sha256-f1sSmZRcmrJY5pryYzHRj3rMhrrn2fAafpdRGmzAHU4=" onerror="document.getElementById(&quot;boot&quot;).dataset.failed=1"></script>
+<script type="module" src="./main-NKUDLXMG.js" crossorigin="anonymous" integrity="sha256-YFUfCSyThXZBOkkFtjvZwm3TXgjuw5igXScp5Tj0yZc=" onerror="document.getElementById(&quot;boot&quot;).dataset.failed=1"></script>
 </body>
 </html>
 
